@@ -1,4 +1,5 @@
 console.log("Web serverni boshlash");
+const { log } = require("console");
 const express = require("express");
 const app = express(); // documentation da instance yasash kerak, bunga app deb nom berdik
 const http = require("http")
@@ -15,8 +16,13 @@ app.set("views", "views");
 app.set("view engine", "ejs");
 
 // 4: Routing code
+app.post("/create-item", (req, res) => {
+    console.log(req.body);
+    res.json({test: "success"})
+    
+})
 app.get("/", function (req, res) {
-    res.end("<h1>Hello World!</h1>");
+    res.render("harid");
 });
 
 const server = http.createServer(app)

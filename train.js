@@ -2,21 +2,49 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
-// ********* 1-Task *********
-function countLetter(letter, word) {
-    let count = 0;
+// ********* 2-Task *********
+// function countDigit(string) {
+//     let count = 0;
 
-    for (let i = 0; i < word.length; i++) {
-        if (word[i] === letter) {
-            count++;
-        }
-    }
+//     for (const ele of string) {
+//         if (ele >= '0' && ele <= '9') {
+//             count++;
+//         }
+//     }
 
-    console.log(`The letter "${letter}" appears ${count} time(s) in the word ${word}`);
-    return count;
+//     console.log(`There is/are ${count} number(s) in the string ${string}`);
+//     return count;
+// }
+
+// countDigit('ad2a54y79wet0sfgb9');
+
+// ```````` Second way to count digits in a string using regex ````````
+// Pattern Digit. A global search for digits in a string:
+function countDigit(string) {
+    const pattern = /\d/g;
+    let result = string.match(pattern)?.length ?? 0;
+
+    console.log(result);
+    return result;
 }
 
-countLetter('d', 'nimadir');
+countDigit('ad2a54y79wet0sfgb9');
+
+// ********* 1-Task *********
+// function countLetter(letter, word) {
+//     let count = 0;
+
+//     for (let i = 0; i < word.length; i++) {
+//         if (word[i] === letter) {
+//             count++;
+//         }
+//     }
+
+//     console.log(`The letter "${letter}" appears ${count} time(s) in the word ${word}`);
+//     return count;
+// }
+
+// countLetter('d', 'nimadir');
 
 // console.log('Jack Ma maslahatlari');
 // const list = [

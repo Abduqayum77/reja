@@ -6,6 +6,7 @@ const fs = require('fs');
 
 // MongoDB chaqirish
 const db = require('./server').db(); // server.js ni chaqirib olamiz, chunki u yerda MongoDB bilan bog'lanish amalga oshirilgan
+const mongodb = require('mongodb');
 
 let user;
 fs.readFile('database/user.json', 'utf8', (err, data) => {
@@ -35,6 +36,14 @@ app.post('/create-item', (req, res) => {
     db.collection('plans').insertOne({ reja: new_reja }, (err, data) => {
         log('data.ops[0]:', data.ops[0]);
         res.json(data.ops[0]); // data.ops[0] - bu yangi qo'shilgan ma'lumotni qaytaradi
+    });
+});
+
+app.post('/delete-item', (req, res) => {
+    const id = req.body.id;
+    console.log(id);
+    db.collection('plans').deleteOne({ _id: new mongodb.ObjectId(id) }, (err, data) => {
+        res.json({ success: true });
     });
 });
 

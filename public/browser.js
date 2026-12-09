@@ -34,3 +34,39 @@ document.getElementById('create-form').addEventListener('submit', function (even
             console.log("Iltimos, qayta urinib ko'ring.");
         });
 });
+
+document.addEventListener('click', function (event) {
+    console.log(event.target);
+
+    // Delete button click
+    if (event.target.classList.contains('delete-me')) {
+        // alert('Siz delete tugmasini bosdingiz. Bu funksiya hali ishlamaydi.');
+        if (confirm("Siz rostdan ham ushbu rejani o'chirmoqchimisiz?")) {
+            // alert('Yes deb javob berildi');
+            axios
+                .post('/delete-item', { id: event.target.getAttribute('data-id') })
+                .then((response) => {
+                    console.log(response.data);
+                    event.target.parentElement.parentElement.remove(); // remove from FrontEnd as well
+                })
+                .catch((err) => {
+                    console.log("Iltimos, qayta urinib ko'ring.");
+                });
+
+            // .post('/delete-item', { id: event.target.getAttribute('data-id') })
+            // .then((response) => {
+            //     event.target.parentElement.parentElement.remove();
+            // })
+            // .catch((err) => {
+            //     console.log("Iltimos, qayta urinib ko'ring.");
+            // });
+            // } else {
+            //     alert('No deb javob berildi');
+        }
+    }
+
+    // Edit button click
+    if (event.target.classList.contains('edit-me')) {
+        alert('Siz edit tugmasini bosdingiz. Bu funksiya hali ishlamaydi.');
+    }
+});

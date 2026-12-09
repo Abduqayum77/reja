@@ -33,12 +33,8 @@ app.post('/create-item', (req, res) => {
     const new_reja = req.body.reja;
 
     db.collection('plans').insertOne({ reja: new_reja }, (err, data) => {
-        if (err) {
-            console.log('ERROR:', err);
-            res.end('Something went wrong');
-        } else {
-            res.end('Successfully added');
-        }
+        log('data.ops[0]:', data.ops[0]);
+        res.json(data.ops[0]); // data.ops[0] - bu yangi qo'shilgan ma'lumotni qaytaradi
     });
 });
 

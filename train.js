@@ -2,6 +2,21 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
+function countSubstring(string, word) {
+    let count = 0;
+
+    for (let i = 0; i <= string.length - word.length; i++) {
+        if (string.substring(i, i + word.length) === word) {
+            count++;
+        }
+    }
+
+    console.log(`The substring "${word}" appears ${count} time(s) in the string ${string}`);
+    return count;
+}
+
+countSubstring('abcabcabc', 'abc');
+
 // ********* 2-Task *********
 // function countDigit(string) {
 //     let count = 0;
@@ -20,15 +35,15 @@ console.log('TRAIN AREA');
 
 // ```````` Second way to count digits in a string using regex ````````
 // Pattern Digit. A global search for digits in a string:
-function countDigit(string) {
-    const pattern = /\d/g;
-    let result = string.match(pattern)?.length ?? 0;
+// function countDigit(string) {
+//     const pattern = /\d/g;
+//     let result = string.match(pattern)?.length ?? 0;
 
-    console.log(result);
-    return result;
-}
+//     console.log(result);
+//     return result;
+// }
 
-countDigit('ad2a54y79wet0sfgb9');
+// countDigit('ad2a54y79wet0sfgb9');
 
 // ********* 1-Task *********
 // function countLetter(letter, word) {

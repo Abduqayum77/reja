@@ -2,22 +2,30 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
-function countSubstring(string, word) {
-    let count = 0;
+// ********* C-Task *********
+function checkContent(string1, string2) {
+    let arr = string2.split('');
 
-    for (let i = 0; i <= string.length - word.length; i++) {
-        if (string.substring(i, i + word.length) === word) {
-            count++;
+    for (let i = 0; i < string1.length; i++) {
+        if (!arr.includes(string1[i])) {
+            // console.log(`The letter "${string1[i]}" is not in the string "${string2}"`);
+            return false;
+        } else {
+            arr.splice(arr.indexOf(string1[i]), 1);
         }
     }
 
-    console.log(`The substring "${word}" appears ${count} time(s) in the string ${string}`);
-    return count;
+    // console.log(`All letters of "${string1}" are in the string "${string2}"`);
+    return true;
 }
 
-countSubstring('abcabcabc', 'abc');
+console.log(checkContent('Hello', 'olleh')); // false
+console.log(checkContent('mitgroup', 'gmtiprou')); // true
+console.log(checkContent('aab', 'abb')); // false
+console.log(checkContent('abc', 'abc')); // true
+checkContent('abc', 'cad');
 
-// ********* 2-Task *********
+// ********* B-Task *********
 // function countDigit(string) {
 //     let count = 0;
 
@@ -45,7 +53,7 @@ countSubstring('abcabcabc', 'abc');
 
 // countDigit('ad2a54y79wet0sfgb9');
 
-// ********* 1-Task *********
+// ********* A-Task *********
 // function countLetter(letter, word) {
 //     let count = 0;
 

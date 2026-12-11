@@ -2,16 +2,27 @@ console.log('FrontEnd JS ishga tushdi');
 
 function itemTemplate(data) {
     return `
-        <li class="list-group-item list-group-item-action d-flex align-items-center justify-content-between">
-            <span class="item-text">${data.reja}</span>
-            <div>
-                <button data-id="${data._id}" class="edit-me btn btn-secondary btn-sm mr-1">
-                    O'zgartirish
-                </button>
-                <button data-id="${data._id}" class="delete-me btn btn-danger btn-sm">
-                    O'chirish
-                </button>
+        <li class="task-item">
+
+            <div class="task-content">
+                <span class="task-dot"></span>
+                <span class="item-text">${data.reja}</span>
             </div>
+
+            <div class="task-actions">
+
+                <button data-id="${data._id}"
+                    class="edit-me action-btn edit-btn">
+                    ✎
+                </button>
+
+                <button data-id="${data._id}"
+                    class="delete-me action-btn delete-btn">
+                    ×
+                </button>
+
+            </div>
+
         </li>
     `;
 }
@@ -36,7 +47,7 @@ document.getElementById('create-form').addEventListener('submit', function (even
 });
 
 document.addEventListener('click', function (event) {
-    console.log(event.target);
+    // console.log(event.target);
 
     // Delete button click
     if (event.target.classList.contains('delete-me')) {

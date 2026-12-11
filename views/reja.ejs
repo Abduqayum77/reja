@@ -1,77 +1,118 @@
+
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>REJA</title>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Tasks | Reja</title>
 
-        <!-- Bootstrap CSS -->
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-        />
-    </head>
-    <body style="background-color: rgb(185, 185, 183)">
-        <div class="container">
-            <h1 class="display-4 text-center py-1">REJA VA MAQSADLAR</h1>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-            <div
-                class="jubotron p-3 pb-1 rounded shadow-sm"
-                style="background-color: rgb(248, 248, 242)"
-            >
-                <form id="create-form" action="/create-item" method="POST">
-                    <div class="d-flex align-items-center">
-                        <input
-                            id="create-field"
-                            name="reja"
-                            autofocus
-                            autocomplete="off"
-                            class="form-control mr-3"
-                            type="text"
-                            style="flex: 1"
-                        />
-                        <button
-                            class="btn btn-primary"
-                            style="border-radius: 10px; margin-left: 10px"
-                        >
-                            Yangi Reja Qushish
-                        </button>
-                    </div>
-                </form>
+    <link rel="stylesheet" href="/main.css">
+</head>
+
+<body>
+
+    <div class="container main-container">
+
+        <header class="page-header">
+            <div class="header-label">MY PERSONAL SPACE</div>
+            <h1>Reja va Maqsadlar<span>.</span></h1>
+            <p>Har bir katta natija kichik qadamlardan boshlanadi.</p>
+        </header>
+
+        <section class="create-card">
+
+            <form id="create-form">
+                <div class="input-wrapper">
+
+                    <span class="input-icon">✦</span>
+
+                    <input
+                        id="create-field"
+                        name="reja"
+                        type="text"
+                        placeholder="Bugun qanday reja tuzmoqchisiz?"
+                        autocomplete="off"
+                        autofocus
+                        required
+                    />
+
+                    <button type="submit" class="add-btn">
+                        <span class="orbit-light"></span>
+                        <span class="button-content">
+                            <span>+</span> Yangi reja
+                        </span>
+                    </button>
+
+                </div>
+            </form>
+
+        </section>
+
+        <section class="tasks-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Mening rejalarim</h2>
+                    <p>Harakat qilish vaqti!</p>
+                </div>
+
+                <span class="task-label">
+                    <%= items.length %> ta reja
+                </span>
             </div>
 
-            <ul id="item-list" class="list-group pb-5 mt-2">
+            <ul id="item-list" class="task-list">
+
                 <% items.map(function(item){ %>
-                    <li
-                        class="list-group-item list-group-item-action d-flex align-items-center justify-content-between"
-                    >
-                        <span class="item-text"><%= item.reja %></span>
-                        <div>
-                            <button
-                                data-id="<%= item._id %>"
-                                class="edit-me btn btn-secondary btn-sm mr-1"
-                            >
-                                O'zgartirish
-                            </button>
-                            <button
-                                data-id="<%= item._id %>"
-                                class="delete-me btn btn-danger btn-sm"
-                            >
-                                O'chirish
-                            </button>
+
+                    <li class="task-item">
+
+                        <div class="task-content">
+                            <span class="task-dot"></span>
+                            <span class="item-text"><%= item.reja %></span>
                         </div>
+
+                        <div class="task-actions">
+
+                            <button
+                                data-id="<%= item._id %>"
+                                class="edit-me action-btn edit-btn"
+                                title="O'zgartirish">
+                                ✎
+                            </button>
+
+                            <button
+                                data-id="<%= item._id %>"
+                                class="delete-me action-btn delete-btn"
+                                title="O'chirish">
+                                ×
+                            </button>
+
+                        </div>
+
                     </li>
+
                 <% }) %>
+
             </ul>
 
-            <button id="clean-all" class="btn btn-danger mt-2" style="border-radius: 10px">
-                Barcha Rejalarni O'chirish
+            <button id="clean-all" class="clear-all-btn">
+                <span>♲</span> Barcha rejalarni o'chirish
             </button>
-        </div>
 
-        <!-- Axios Script -->
-        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
-        <script src="/browser.js"></script>
-        <!-- Bootstrap JavaScript -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    </body>
+        </section>
+
+        <footer class="page-footer">
+            Designed for Steve 
+            <!-- <span>♥</span> -->
+        </footer>
+
+    </div>
+
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="/browser.js"></script>
+
+</body>
 </html>

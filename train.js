@@ -2,28 +2,86 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
-// ********* C-Task *********
-function checkContent(string1, string2) {
-    let arr = string2.split('');
+// ********* D-Task *********
+const moment = require('moment');
+const time = moment().format('HH:mm');
 
-    for (let i = 0; i < string1.length; i++) {
-        if (!arr.includes(string1[i])) {
-            // console.log(`The letter "${string1[i]}" is not in the string "${string2}"`);
-            return false;
+class Shop {
+    constructor(keyboard, mouse, monitor) {
+        this.keyboard = keyboard;
+        this.mouse = mouse;
+        this.monitor = monitor;
+    }
+
+    qoldiq() {
+        console.log(
+            `Hozir ${time}da do'konda ${this.keyboard}ta klaviatura, ${this.mouse}ta sichqoncha va ${this.monitor}ta monitor qoldi.`,
+        );
+    }
+
+    sotish(amount, product) {
+        if (product === 'keyboard' && this.keyboard >= amount) {
+            this.keyboard -= amount; // this.keyboard = this.keyboard - amount;
+            console.log(`Siz ${amount}ta klaviatura sotdingiz. Qoldiq: ${this.keyboard}`);
+        } else if (product === 'mouse' && this.mouse >= amount) {
+            this.mouse -= amount;
+            console.log(`Siz ${amount}ta sichqoncha sotdingiz. Qoldiq: ${this.mouse}`);
+        } else if (product === 'monitor' && this.monitor >= amount) {
+            this.monitor -= amount;
+            console.log(`Siz ${amount}ta monitor sotdingiz. Qoldiq: ${this.monitor}`);
         } else {
-            arr.splice(arr.indexOf(string1[i]), 1);
+            console.log(
+                'Bunday mahsulot mavjud emas yoki sizning talabingizchalik miqdori yetarli emas.',
+            );
         }
     }
 
-    // console.log(`All letters of "${string1}" are in the string "${string2}"`);
-    return true;
+    qabul(amount, product) {
+        if (product === 'keyboard') {
+            this.keyboard += amount; // this.keyboard = this.keyboard + amount;
+            console.log(`Siz ${amount}ta klaviatura qabul qildingiz. Qoldiq: ${this.keyboard}`);
+        } else if (product === 'mouse') {
+            this.mouse += amount;
+            console.log(`Siz ${amount}ta sichqoncha qabul qildingiz. Qoldiq: ${this.mouse}`);
+        } else if (product === 'monitor') {
+            this.monitor += amount;
+            console.log(`Siz ${amount}ta monitor qabul qildingiz. Qoldiq: ${this.monitor}`);
+        } else {
+            console.log('Bunday mahsulot mavjud emas.');
+        }
+    }
 }
 
-console.log(checkContent('Hello', 'olleh')); // false
-console.log(checkContent('mitgroup', 'gmtiprou')); // true
-console.log(checkContent('aab', 'abb')); // false
-console.log(checkContent('abc', 'abc')); // true
-checkContent('abc', 'cad');
+const myShop = new Shop(15, 10, 5);
+myShop.qoldiq();
+myShop.sotish(16, 'keyboard'); // 13 keyboard
+myShop.qabul(1, 'mouse'); // 11 mouse
+myShop.qabul(2, 'monitor'); // 7 monitor
+myShop.qabul(3, 'keyboard'); // 16 keyboard
+myShop.qoldiq();
+
+// ********* C-Task *********
+// function checkContent(string1, string2) {
+//     let arr = string2.split('');
+
+//     for (let i = 0; i < string1.length; i++) {
+//         if (!arr.includes(string1[i])) {
+//             // console.log(`The letter "${string1[i]}" is not in the string "${string2}"`);
+//             return false;
+//         } else {
+//             arr.splice(arr.indexOf(string1[i]), 1);
+//         }
+//     }
+
+//     // console.log(`All letters of "${string1}" are in the string "${string2}"`);
+//     return true;
+// }
+
+// console.log(checkContent('Hello', 'olleh')); // false
+// console.log(checkContent('mitgroup', 'gmtiprou')); // true
+// console.log(checkContent('aab', 'abb')); // false
+// console.log(checkContent('abc', 'abc')); // true
+// checkContent('abc', 'cad');
 
 // ********* B-Task *********
 // function countDigit(string) {

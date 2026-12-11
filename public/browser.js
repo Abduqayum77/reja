@@ -67,6 +67,38 @@ document.addEventListener('click', function (event) {
 
     // Edit button click
     if (event.target.classList.contains('edit-me')) {
-        alert('Siz edit tugmasini bosdingiz. Bu funksiya hali ishlamaydi.');
+        let userInput = prompt(
+            "O'zgartirishni kiriting",
+            event.target.parentElement.parentElement.querySelector('.item-text').innerHTML,
+        );
+        if (userInput) {
+            axios
+                .post('/edit-item', {
+                    id: event.target.getAttribute('data-id'),
+                    new_input: userInput,
+                })
+                .then((response) => {
+                    console.log('response:', response);
+                    event.target.parentElement.parentElement.querySelector('.item-text').innerHTML =
+                        userInput;
+                })
+                .catch((err) => {
+                    console.log("Iltimos, qayta urinib ko'ring.");
+                });
+        }
+    }
+});
+
+document.getElementById('clean-all').addEventListener('click', function () {
+    if (confirm("Siz rostdan ham barcha rejalarni o'chirmoqchimisiz?")) {
+        axios
+            .post('/delete-all', { delete_all: true })
+            .then((response) => {
+                alert(response.data.state);
+                document.location.reload(); // Refresh the page to reflect the changes
+            })
+            .catch((err) => {
+                console.log("Iltimos, qayta urinib ko'ring.");
+            });
     }
 });

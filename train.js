@@ -2,63 +2,83 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
-// ********* D-Task *********
-const moment = require('moment');
-const time = moment().format('HH:mm');
+// ********* E-Task *********
+function getReverse(string) {
+    const toArray = string.split('');
+    console.log('from string to array:', toArray);
 
-class Shop {
-    constructor(keyboard, mouse, monitor) {
-        this.keyboard = keyboard;
-        this.mouse = mouse;
-        this.monitor = monitor;
-    }
+    const reverseArray = toArray.reverse();
+    console.log('reversed array values:', reverseArray);
 
-    qoldiq() {
-        console.log(
-            `Hozir ${time}da do'konda ${this.keyboard}ta klaviatura, ${this.mouse}ta sichqoncha va ${this.monitor}ta monitor qoldi.`,
-        );
-    }
+    const finalResult = reverseArray.join('');
+    console.log('from array to string:', finalResult);
 
-    sotish(amount, product) {
-        if (product === 'keyboard' && this.keyboard >= amount) {
-            this.keyboard -= amount; // this.keyboard = this.keyboard - amount;
-            console.log(`Siz ${amount}ta klaviatura sotdingiz. Qoldiq: ${this.keyboard}`);
-        } else if (product === 'mouse' && this.mouse >= amount) {
-            this.mouse -= amount;
-            console.log(`Siz ${amount}ta sichqoncha sotdingiz. Qoldiq: ${this.mouse}`);
-        } else if (product === 'monitor' && this.monitor >= amount) {
-            this.monitor -= amount;
-            console.log(`Siz ${amount}ta monitor sotdingiz. Qoldiq: ${this.monitor}`);
-        } else {
-            console.log(
-                'Bunday mahsulot mavjud emas yoki sizning talabingizchalik miqdori yetarli emas.',
-            );
-        }
-    }
+    return finalResult;
 
-    qabul(amount, product) {
-        if (product === 'keyboard') {
-            this.keyboard += amount; // this.keyboard = this.keyboard + amount;
-            console.log(`Siz ${amount}ta klaviatura qabul qildingiz. Qoldiq: ${this.keyboard}`);
-        } else if (product === 'mouse') {
-            this.mouse += amount;
-            console.log(`Siz ${amount}ta sichqoncha qabul qildingiz. Qoldiq: ${this.mouse}`);
-        } else if (product === 'monitor') {
-            this.monitor += amount;
-            console.log(`Siz ${amount}ta monitor qabul qildingiz. Qoldiq: ${this.monitor}`);
-        } else {
-            console.log('Bunday mahsulot mavjud emas.');
-        }
-    }
+    // const reversedString = string.split('').reverse().join('');
+    // return reversedString;
 }
 
-const myShop = new Shop(15, 10, 5);
-myShop.qoldiq();
-myShop.sotish(16, 'keyboard'); // 13 keyboard
-myShop.qabul(1, 'mouse'); // 11 mouse
-myShop.qabul(2, 'monitor'); // 7 monitor
-myShop.qabul(3, 'keyboard'); // 16 keyboard
-myShop.qoldiq();
+// console.log(getReverse('Hello'));
+getReverse('Hello');
+
+// ********* D-Task *********
+// const moment = require('moment');
+// const time = moment().format('HH:mm');
+
+// class Shop {
+//     constructor(keyboard, mouse, monitor) {
+//         this.keyboard = keyboard;
+//         this.mouse = mouse;
+//         this.monitor = monitor;
+//     }
+
+//     qoldiq() {
+//         console.log(
+//             `Hozir ${time}da do'konda ${this.keyboard}ta klaviatura, ${this.mouse}ta sichqoncha va ${this.monitor}ta monitor qoldi.`,
+//         );
+//     }
+
+//     sotish(amount, product) {
+//         if (product === 'keyboard' && this.keyboard >= amount) {
+//             this.keyboard -= amount; // this.keyboard = this.keyboard - amount;
+//             console.log(`Siz ${amount}ta klaviatura sotdingiz. Qoldiq: ${this.keyboard}`);
+//         } else if (product === 'mouse' && this.mouse >= amount) {
+//             this.mouse -= amount;
+//             console.log(`Siz ${amount}ta sichqoncha sotdingiz. Qoldiq: ${this.mouse}`);
+//         } else if (product === 'monitor' && this.monitor >= amount) {
+//             this.monitor -= amount;
+//             console.log(`Siz ${amount}ta monitor sotdingiz. Qoldiq: ${this.monitor}`);
+//         } else {
+//             console.log(
+//                 'Bunday mahsulot mavjud emas yoki sizning talabingizchalik miqdori yetarli emas.',
+//             );
+//         }
+//     }
+
+//     qabul(amount, product) {
+//         if (product === 'keyboard') {
+//             this.keyboard += amount; // this.keyboard = this.keyboard + amount;
+//             console.log(`Siz ${amount}ta klaviatura qabul qildingiz. Qoldiq: ${this.keyboard}`);
+//         } else if (product === 'mouse') {
+//             this.mouse += amount;
+//             console.log(`Siz ${amount}ta sichqoncha qabul qildingiz. Qoldiq: ${this.mouse}`);
+//         } else if (product === 'monitor') {
+//             this.monitor += amount;
+//             console.log(`Siz ${amount}ta monitor qabul qildingiz. Qoldiq: ${this.monitor}`);
+//         } else {
+//             console.log('Bunday mahsulot mavjud emas.');
+//         }
+//     }
+// }
+
+// const myShop = new Shop(15, 10, 5);
+// myShop.qoldiq();
+// myShop.sotish(16, 'keyboard'); // 13 keyboard
+// myShop.qabul(1, 'mouse'); // 11 mouse
+// myShop.qabul(2, 'monitor'); // 7 monitor
+// myShop.qabul(3, 'keyboard'); // 16 keyboard
+// myShop.qoldiq();
 
 // ********* C-Task *********
 // function checkContent(string1, string2) {

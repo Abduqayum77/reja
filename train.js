@@ -2,25 +2,45 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
-// ********* E-Task *********
-function getReverse(string) {
-    const toArray = string.split('');
-    console.log('from string to array:', toArray);
+// ********* F-Task *********
+// Shunday findDoublers function tuzing, unga faqat bitta string argument pass bolib, agar stringda bir hil harf qatnashgan bolsa true, qatnashmasa false qaytarishi kerak. MASALAN: getReverse("hello") return true return qiladi.
+function findDoublers(string) {
+    const spilitedArr = string.split('');
+    const arr = [];
 
-    const reverseArray = toArray.reverse();
-    console.log('reversed array values:', reverseArray);
-
-    const finalResult = reverseArray.join('');
-    console.log('from array to string:', finalResult);
-
-    return finalResult;
-
-    // const reversedString = string.split('').reverse().join('');
-    // return reversedString;
+    for (let i = 0; i < spilitedArr.length; i++) {
+        if (arr.includes(spilitedArr[i])) {
+            return true;
+        } else {
+            arr.push(spilitedArr[i]);
+            console.log(arr);
+        }
+    }
+    return false;
 }
 
-// console.log(getReverse('Hello'));
-getReverse('Hello');
+console.log(findDoublers('hello'));
+console.log(findDoublers('world'));
+
+// ********* E-Task *********
+// function getReverse(string) {
+//     const toArray = string.split('');
+//     console.log('from string to array:', toArray);
+
+//     const reverseArray = toArray.reverse();
+//     console.log('reversed array values:', reverseArray);
+
+//     const finalResult = reverseArray.join('');
+//     console.log('from array to string:', finalResult);
+
+//     return finalResult;
+
+//     // const reversedString = string.split('').reverse().join('');
+//     // return reversedString;
+// }
+
+// // console.log(getReverse('Hello'));
+// getReverse('Hello');
 
 // ********* D-Task *********
 // const moment = require('moment');

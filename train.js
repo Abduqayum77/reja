@@ -2,25 +2,45 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
-// ********* F-Task *********
-// Shunday findDoublers function tuzing, unga faqat bitta string argument pass bolib, agar stringda bir hil harf qatnashgan bolsa true, qatnashmasa false qaytarishi kerak. MASALAN: getReverse("hello") return true return qiladi.
-function findDoublers(string) {
-    const spilitedArr = string.split('');
-    const arr = [];
+// ********* K-Task *********
+// Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin. MASALAN: countVowels("string") return 1.
 
-    for (let i = 0; i < spilitedArr.length; i++) {
-        if (arr.includes(spilitedArr[i])) {
-            return true;
-        } else {
-            arr.push(spilitedArr[i]);
-            console.log(arr);
+function countVowels(string) {
+    const vowels = ['a', 'e', 'i', 'o', 'u'];
+    const arr = string.toLowerCase().split('');
+    let count = 0;
+    console.log('array:', arr);
+
+    for (let i = 0; i < arr.length; i++) {
+        if (vowels.includes(arr[i])) {
+            count++;
         }
     }
-    return false;
+
+    return count;
 }
 
-console.log(findDoublers('hello'));
-console.log(findDoublers('world'));
+console.log(countVowels('CCAnI'));
+
+// ********* F-Task *********
+// Shunday findDoublers function tuzing, unga faqat bitta string argument pass bolib, agar stringda bir hil harf qatnashgan bolsa true, qatnashmasa false qaytarishi kerak. MASALAN: getReverse("hello") return true return qiladi.
+// function findDoublers(string) {
+//     const spilitedArr = string.split('');
+//     const arr = [];
+
+//     for (let i = 0; i < spilitedArr.length; i++) {
+//         if (arr.includes(spilitedArr[i])) {
+//             return true;
+//         } else {
+//             arr.push(spilitedArr[i]);
+//             console.log(arr);
+//         }
+//     }
+//     return false;
+// }
+
+// console.log(findDoublers('hello'));
+// console.log(findDoublers('world'));
 
 // ********* E-Task *********
 // function getReverse(string) {
@@ -219,6 +239,39 @@ console.log(findDoublers('world'));
 
 // *****************************************************************
 
+// Async va Await
+//  3-mashq. User ma'lumotlari
+// getUser() nomli async function yarating.
+// Ichida Promise yarating:
+// 2 soniyadan keyin resolve bo‘lsin.
+// "User data received" qaytarsin.
+// await orqali natijani qabul qiling.
+// console.log() bilan chiqaring.
+
+// async function getUser(data) {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(function () {
+//             if (typeof data === 'string') {
+//                 resolve('User data received');
+//             } else {
+//                 reject('It is different datatype');
+//             }
+//         }, 1000);
+//     });
+// }
+
+// async function call(data) {
+//     try {
+//         let response = await getUser(data);
+//         console.log(response);
+//     } catch (err) {
+//         console.log(err);
+//     } finally {
+//         console.log('Finally always works');
+//     }
+// }
+
+// call('5');
 // ********* CALLBACK function *********
 
 // console.log('Jack Ma maslahatlari');

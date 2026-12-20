@@ -2,25 +2,60 @@ console.log('TRAIN AREA');
 
 // ********* Asynchronous & Promise functions *********
 
+// ********* L-Task *********
+// Shunday function yozing, u string qabul qilsin va string ichidagi hamma sozlarni chappasiga yozib va sozlar ketma-ketligini buzmasdan stringni qaytarsin. MASALAN: reverseSentence("we like coding!") return "ew ekil gnidoc".
+
+function reverseSentence(string) {
+    const words = string.split(' ');
+    console.log(words);
+
+    const newArray = words.map((word) => word.split('').reverse().join(''));
+    // bu yerda yana bir bor split() ni ishlatdik chunki reverse() faqat array ni o'zgartira oladi, string'ni emas.
+    const finalResult = newArray.join(' ');
+
+    return finalResult;
+}
+
+console.log(reverseSentence('we like coding!'));
+
+// function reverseWord(word) {
+//     const words = word.split(' ');
+//     const arr = [];
+
+//     for (let i = 0; i < words.length; i++) {
+//         const splitedWord = words[i];
+//         // console.log(words[i]);
+//         let reversedWord = '';
+
+//         for (let j = splitedWord.length - 1; j >= 0; j--) {
+//             reversedWord += splitedWord[j];
+//         }
+//         arr.push(reversedWord);
+//     }
+//     return arr.join(' ');
+// }
+
+// console.log(reverseWord('we like coding!'));
+
 // ********* K-Task *********
 // Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin. MASALAN: countVowels("string") return 1.
 
-function countVowels(string) {
-    const vowels = ['a', 'e', 'i', 'o', 'u'];
-    const arr = string.toLowerCase().split('');
-    let count = 0;
-    console.log('array:', arr);
+// function countVowels(string) {
+//     const vowels = ['a', 'e', 'i', 'o', 'u'];
+//     const arr = string.toLowerCase().split('');
+//     let count = 0;
+//     console.log('array:', arr);
 
-    for (let i = 0; i < arr.length; i++) {
-        if (vowels.includes(arr[i])) {
-            count++;
-        }
-    }
+//     for (let i = 0; i < arr.length; i++) {
+//         if (vowels.includes(arr[i])) {
+//             count++;
+//         }
+//     }
 
-    return count;
-}
+//     return count;
+// }
 
-console.log(countVowels('CCAnI'));
+// console.log(countVowels('CCAnI'));
 
 // ********* F-Task *********
 // Shunday findDoublers function tuzing, unga faqat bitta string argument pass bolib, agar stringda bir hil harf qatnashgan bolsa true, qatnashmasa false qaytarishi kerak. MASALAN: getReverse("hello") return true return qiladi.
